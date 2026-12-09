@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Authorization · Mac Lam Publisher</title><style>body{font:16px/1.6 -apple-system,system-ui,sans-serif;max-width:720px;margin:0 auto;padding:32px 16px;color:#222;background:#fff}h1{font-size:1.6em}a{color:#0b57d0}code{background:#f2f2f2;padding:2px 6px;border-radius:4px;word-break:break-all}footer{margin-top:48px;font-size:.9em;color:#666}</style></head><body>
+<h1>Authorization</h1><div id="out">Loading…</div>
+<script>
+var p=new URLSearchParams(location.search),o=document.getElementById('out'),c=p.get('code'),e=p.get('error');
+function esc(s){return String(s).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
+if(c){o.innerHTML='<p>Access granted. Copy this code back to the terminal (it expires in a few minutes):</p><p><code id="c">'+esc(c)+'</code></p><button onclick="navigator.clipboard.writeText(document.getElementById(\'c\').textContent);this.textContent=\'Copied\'">Copy code</button>'+(p.get('state')?'<p>state: <code>'+esc(p.get('state'))+'</code></p>':'');}
+else if(e){o.innerHTML='<p>Authorization failed: <code>'+esc(e)+'</code> '+esc(p.get('error_description')||'')+'</p>';}
+else{o.innerHTML='<p>This page receives the authorization code for Mac Lam Publisher. Nothing to do here.</p>';}
+</script>
+<footer><a href="/">Mac Lam Publisher</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></footer></body></html>
